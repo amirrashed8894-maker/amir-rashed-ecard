@@ -68,12 +68,14 @@ a{color:inherit;text-decoration:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.18);background:rgba(10,20,45,.72);color:#dbe6ff;font:700 10.5px var(--ui);letter-spacing:.06em;padding:6px 10px;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;text-transform:uppercase}
 .chip.on{background:var(--gold);border-color:var(--gold2);color:#1a1202}
-.tip{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);margin-top:-14px;min-width:120px;max-width:210px;background:rgba(9,16,36,.94);border:1px solid rgba(242,195,95,.7);border-radius:12px;padding:8px 11px;font-size:11.5px;line-height:1.35;box-shadow:0 8px 28px rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
+.tip{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);margin-top:-14px;width:186px;background:rgba(9,16,36,.94);border:1px solid rgba(242,195,95,.7);border-radius:12px;padding:8px 11px;font-size:11.5px;line-height:1.35;box-shadow:0 8px 28px rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
 .tip.show{opacity:1}
 .tip b{display:block;font-size:13px;color:#fff;margin-bottom:1px}
 .tip span{color:#b8c7e8}
 .tip i{display:inline-block;font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-weight:800;margin-bottom:2px}
-.tip:after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:rgba(9,16,36,.94);border-right:1px solid rgba(242,195,95,.7);border-bottom:1px solid rgba(242,195,95,.7);transform:translateX(-50%) rotate(45deg)}
+.tip.below{transform:translate(-50%,0);margin-top:16px}
+.tip.below:after{bottom:auto;top:-6px;border:0;border-left:1px solid rgba(242,195,95,.7);border-top:1px solid rgba(242,195,95,.7)}
+.tip:after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-6px;width:10px;height:10px;background:rgba(9,16,36,.94);border-right:1px solid rgba(242,195,95,.7);border-bottom:1px solid rgba(242,195,95,.7);transform:translateX(-50%) rotate(45deg)}
 /* ticker */
 .ticker{height:26px;overflow:hidden;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);position:relative;z-index:1}
 .ticker div{display:flex;white-space:nowrap;animation:tick 38s linear infinite;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#cfdbf5;will-change:transform}
@@ -332,8 +334,7 @@ function ripple(x,y,soft){var c=el("circle",{cx:x,cy:y,r:4,fill:"none",stroke:so
 function fxUpdate(t){for(var i=fx.length-1;i>=0;i--){var f=fx[i],a=(t-f.t0)/1.2;if(a>=1){f.c.remove();fx.splice(i,1);continue}f.c.setAttribute("r",(4+a*34).toFixed(1));f.c.setAttribute("opacity",(1-a).toFixed(2))}}
 /* ---- tooltip ---- */
 var tip=$("tip"),tipT=null,tipUntil=0;
-function place(x,y){var px=x/W*100,py=y/H*100;tip.style.left=Math.max(22,Math.min(78,px))+"%";tip.style.top=py+"%";
- var off=(px-Math.max(22,Math.min(78,px)));tip.style.setProperty("--ax","0")}
+function place(x,y){var wr=$("mapwrap").clientWidth||390;var px=x/W*100,py=y/H*100;var cl=Math.max(25,Math.min(75,px));tip.style.left=cl+"%";tip.style.top=py+"%";tip.style.setProperty("--ax",((px-cl)/100*wr).toFixed(0)+"px");tip.classList.toggle("below",py<36)}
 function showTip(o){tipT=o;tipUntil=now+3.6;tip.innerHTML='<i>'+o.kind+'</i><b>'+o.title+'</b><span>'+o.text+'</span>';place(o.x,o.y);tip.classList.add("show");lastInteract=now}
 function hideTip(){tipT=null;tip.classList.remove("show")}
 function tipFollow(t){if(!tipT)return;if(t>tipUntil&&!hovering){hideTip();highlight(null);return}if(tipT.ship&&tipT.ship.pos)place(tipT.ship.pos.x,tipT.ship.pos.y)}
