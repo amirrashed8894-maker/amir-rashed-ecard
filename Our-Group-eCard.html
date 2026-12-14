@@ -170,7 +170,7 @@ D.dests.forEach(function(d){
  el("circle",{cx:x,cy:y,r:24,class:"hit"},g);g.style.cursor="pointer";
  g.addEventListener("click",function(e){e.stopPropagation();ripple(x,y);highlight([d.id]);spawn(d.id);setTimeout(function(){highlight(null)},3200)});
 });
-var ships=[],SPEED=58,SC=OG?.95:.92,now=0;
+var ships=[],SPEED=58,SC=OG?.62:.92,now=0;
 var base=[["rot",.5],["rot",.92],["gen",.45],["nov",.6],["mer",.4],["tem",.55],["tem",.12],["mom",.5],["dub",.5],["jeb",.62],["jeb",.88],["mum",.55],["mum",.2],["sin",.6],["sin",.25],["sha",.78],["sha",.42],["sha",.1]];
 function mkShip(rid,startAt,loop){
  var r=routes[rid];var g=el("g",{class:"ship"},gS);
