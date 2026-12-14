@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إرسال الكارت</title>
+<style>body{margin:0;font-family:-apple-system,Arial,sans-serif;background:#0f1a2e;color:#fff;display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 18px;text-align:center}
+button,a.b{display:block;width:100%;max-width:360px;padding:18px;border-radius:14px;border:1px solid #c9a35a;font-size:20px;font-weight:700;text-decoration:none;box-sizing:border-box}
+#share{background:#c9a35a;color:#0f1a2e}#link{background:transparent;color:#c9a35a}a.b{background:transparent;color:#ddd;border-color:#556}
+video{width:60%;max-width:240px;border-radius:12px}#st{color:#aab;font-size:15px;min-height:20px}</style></head><body>
+<video src="Al-Rashed-Group-ecard.mp4" muted autoplay loop playsinline></video>
+<button id="share">📤 إرسال الفيديو (واتساب / حفظ)</button>
+<div id="st">جاري تجهيز الفيديو…</div>
+<button id="link">🔗 إرسال لينك الكارت</button>
+<a class="b" href="Al-Rashed-Group-ecard.mp4" download="Al-Rashed-Group-ecard.mp4">⬇️ تنزيل الفيديو</a>
+<script>
+let file=null;const st=document.getElementById('st');
+fetch('Al-Rashed-Group-ecard.mp4').then(r=>r.blob()).then(b=>{file=new File([b],'Al-Rashed-Group-ecard.mp4',{type:'video/mp4'});st.textContent='الفيديو جاهز ✓';}).catch(()=>st.textContent='');
+document.getElementById('share').onclick=async()=>{
+ if(!file){st.textContent='استنى ثانية لحد ما الفيديو يجهز…';return;}
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});}catch(e){}}
+ else{location.href='Al-Rashed-Group-ecard.mp4';}
+};
+document.getElementById('link').onclick=async()=>{
+ const t='Please find our e-card. AL-OLA, Al Hassan, FUSSGA and Al Rashed, exporting Egyptian fresh and frozen produce worldwide.\nAmir Mohamed Rashed';
+ const u='https://amirrashed8894-maker.github.io/amir-rashed-ecard/';
+ if(navigator.share){try{await navigator.share({text:t,url:u});}catch(e){}} else location.href='https://wa.me/?text='+encodeURIComponent(t+'\n'+u);
+};
+</script></body></html>
