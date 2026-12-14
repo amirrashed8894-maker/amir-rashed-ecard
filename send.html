@@ -10,7 +10,7 @@ video{width:60%;max-width:240px;border-radius:12px}#st{color:#aab;font-size:15px
 <button id="sharehtml">📄 إرسال الكارت التفاعلي (ملف HTML)</button>
 <button id="link">🔗 إرسال لينك الكارت</button>
 <a class="b" href="Al-Rashed-Group-ecard.mp4" download="Al-Rashed-Group-ecard.mp4">⬇️ تنزيل الفيديو</a>
-<a class="b" href="Al-Rashed-Group-eCard.html" download="Al-Rashed-Group-eCard.html">⬇️ تنزيل الكارت التفاعلي (HTML)</a>
+<a class="b" href="Our-Group-eCard.html" download="Our-Group-eCard.html">⬇️ تنزيل الكارت التفاعلي (HTML)</a>
 <script>
 let file=null;const st=document.getElementById('st');
 fetch('Al-Rashed-Group-ecard.mp4').then(r=>r.blob()).then(b=>{file=new File([b],'Al-Rashed-Group-ecard.mp4',{type:'video/mp4'});st.textContent='الفيديو جاهز ✓';}).catch(()=>st.textContent='');
@@ -19,11 +19,11 @@ document.getElementById('share').onclick=async()=>{
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});}catch(e){}}
  else{location.href='Al-Rashed-Group-ecard.mp4';}
 };
-let hfile=null;fetch('Al-Rashed-Group-eCard.html').then(r=>r.blob()).then(b=>{hfile=new File([b],'Al-Rashed-Group-eCard.html',{type:'text/html'});}).catch(()=>{});
+let hfile=null;fetch('Our-Group-eCard.html').then(r=>r.blob()).then(b=>{hfile=new File([b],'Our-Group-eCard.html',{type:'text/html'});}).catch(()=>{});
 document.getElementById('sharehtml').onclick=async()=>{
  if(!hfile){st.textContent='استنى ثانية لحد ما الملف يجهز…';return;}
  if(navigator.canShare&&navigator.canShare({files:[hfile]})){try{await navigator.share({files:[hfile]});}catch(e){}}
- else{location.href='Al-Rashed-Group-eCard.html';}
+ else{location.href='Our-Group-eCard.html';}
 };
 document.getElementById('link').onclick=async()=>{
  const t='Please find our e-card. AL-OLA, Al Hassan, FUSSGA and Al Rashed, exporting Egyptian fresh and frozen produce worldwide.\nAmir Mohamed Rashed';
